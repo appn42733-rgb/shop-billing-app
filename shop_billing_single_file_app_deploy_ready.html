@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop Billing App</title>
+  <style>
+    body { font-family: Arial; padding: 15px; background: #f5f5f5; }
+    .card { background: white; padding: 10px; margin: 10px 0; border-radius: 10px; }
+    input { padding: 5px; width: 80px; }
+    button { padding: 8px; margin: 5px; }
+  </style>
+</head>
+<body>
+
+<h2>🧾 Shop Billing System</h2>
+
+<div class="card">
+  <div>UPI ID: <input id="upi" value="your-upi@bank" /></div>
+</div>
+
+<div class="card" id="products"></div>
+
+<button onclick="generateBill()">Generate Bill</button>
+
+<div class="card" id="bill"></div>
+
+<script>
+const products = [
+  { name: "Aalu", price: 20, qty: 0 },
+  { name: "Pyaz", price: 30, qty: 0 },
+  { name: "Tamatar", price: 25, qty: 0 }
+];
+
+const container = document.getElementById("products");
+
+function render() {
+  container.innerHTML = "";
+  products.forEach((p, i) => {
+    container.innerHTML += `
+      <div>
+        ${p.name} ₹${p.price} 
+        <input type='number' value='${p.qty}' onchange='update(${i}, this.value)' /> kg
+      </div>
+    `;
+  });
+}
+
+function update(i, val) {
+  products[i].qty = Number(val);
+}
+
+function generateBill() {
+  let total = 0;
+  let html = "<h3>🧾 Bill</h3>";
+
+  products.forEach(p => {
+    let amt = p.qty * p.price;
+    total += amt;
+    if (p.qty > 0)
+      html += `<div>${p.name} ${p.qty}kg = ₹${amt}</div>`;
+  });
+
+  html += `<hr><h3>Total: ₹${total}</h3>`;
+  html += `<p>💳 Pay UPI: ${document.getElementById('upi').value}</p>`;
+
+  document.getElementById("bill").innerHTML = html;
+}
+
+render();
+</script>
+
+</body>
+</html>
